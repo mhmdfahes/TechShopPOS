@@ -1,0 +1,24 @@
+﻿@model IEnumerable<TechShopPOS.Models.Sale>
+
+<h2>Daily Sales</h2>
+<h4>Total: @ViewBag.Total</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Invoice</th>
+            <th>Date</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.InvoiceNumber</td>
+                <td>@s.SaleDate</td>
+                <td>@s.Total</td>
+            </tr>
+        }
+    </tbody>
+</table>

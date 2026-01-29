@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "POS";
+    var products = ViewBag.Products as List<TechShopPOS.Models.Product>;
+    var customers = ViewBag.Customers as List<TechShopPOS.Models.Customer>;
+}
+
+<h2>Point of Sale</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <select id="productSelect" class="form-select mb-2">
+            <option value="">-- Select Product --</option>
+            @foreach (var p in products)
+            {
+                <option value="@p.Id" data-price="@p.SellingPrice">@p.Name (@p.QuantityInStock)</option>
+            }
+        </select>
+
+        <input type="number" id="qty" class="form-control mb-2" placeholder="Quantity" value="1" />
+
+        <button onclick="addToCart()" class="btn btn-primary mb-3">Add</button>
+
+        <table class="table table-bordered" id="cartTable">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="col-md-6">
+        <select id="customerId" class="form-select mb-2">
+            <option value="">Walk-in Customer</option>
+            @foreach (var c in customers)
+            {
+                <option value="@c.Id">@c.Name (@c.Phone)</option>
+            }
+        </select>
+
+        <input id="discount" class="form-control mb-2" placeholder="Discount" value="0" />
+        <input id="tax" class="form-control mb-2" placeholder="Tax" value="0" />
+
+        <h4>Subtotal: <span id="subtotal">0</span></h4>
+        <h3>Total: <span id="total">0</span></h3>
+
+        <button onclick="checkout()" class="btn btn-success btn-lg mt-2">Checkout</button>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+
+    function addToCart() {
+        const select = document.getElementById("productSelect");
+        const productId = select.value;
+        const productName = select.options[select.selectedIndex].text;
+        const price = parseFloat(select.options[select.selectedIndex].dataset.price);
+        const qty = parseInt(document.getElementById("qty").value);
+
+        if (!productId || qty <= 0) return;
+
+        cart.push({ productId, productName, qty, price });
+        renderCart();
+    }
+
+    function renderCart() {
+        const tbody = document.querySelector("#cartTable tbody");
+        tbody.innerHTML = "";
+        let subtotal = 0;
+
+        cart.forEach((item, i) => {
+            const total = item.qty * item.price;
+            subtotal += total;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${item.productName}</td>
+                    <td>${item.qty}</td>
+                    <td>${item.price}</td>
+                    <td>${total}</td>
+                    <td><button class="btn btn-sm btn-danger" onclick="removeItem(${i})">X</button></td>
+                </tr>`;
+        });
+
+        document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+        calculateTotal();
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        renderCart();
+    }
+
+    function calculateTotal() {
+        const subtotal = parseFloat(document.getElementById("subtotal").innerText);
+        const discount = parseFloat(document.getElementById("discount").value || 0);
+        const tax = parseFloat(document.getElementById("tax").value || 0);
+        document.getElementById("total").innerText = (subtotal - discount + tax).toFixed(2);
+    }
+
+    async function checkout() {
+        if (cart.length === 0) {
+            alert("Cart is empty");
+            return;
+        }
+
+        const sale = {
+            customerId: document.getElementById("customerId").value || null,
+            discount: parseFloat(document.getElementById("discount").value || 0),
+            tax: parseFloat(document.getElementById("tax").value || 0),
+            items: cart.map(i => ({
+                productId: i.productId,
+                quantity: i.qty
+            }))
+        };
+
+        const res = await fetch("/Sales/Create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(sale)
+        });
+
+        const data = await res.json();
+        alert("Sale completed. Invoice: " + data.invoice);
+        location.reload();
+    }
+</script>
+

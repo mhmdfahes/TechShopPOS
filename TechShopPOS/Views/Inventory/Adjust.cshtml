@@ -1,0 +1,20 @@
+﻿@model TechShopPOS.Models.StockAdjustment
+
+<h2>Stock Adjustment</h2>
+
+<form asp-action="Adjust" method="post">
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="mb-3">
+        <label asp-for="QuantityChanged" class="form-label"></label>
+        <input asp-for="QuantityChanged" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Reason" class="form-label"></label>
+        <input asp-for="Reason" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

@@ -1,0 +1,18 @@
+﻿@model TechShopPOS.Models.Product
+
+<h2>Delete Product</h2>
+
+<table class="table table-bordered">
+    <tr><th>Name</th><td>@Model.Name</td></tr>
+    <tr><th>Category</th><td>@Model.Category.Name</td></tr>
+    <tr><th>Brand</th><td>@Model.Brand.Name</td></tr>
+    <tr><th>Price</th><td>@Model.SellingPrice</td></tr>
+</table>
+
+<p class="text-danger">Are you sure you want to delete this product?</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

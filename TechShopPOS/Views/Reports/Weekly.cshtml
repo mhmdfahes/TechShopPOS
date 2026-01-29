@@ -1,0 +1,22 @@
+﻿@model List<TechShopPOS.Models.Sale>
+
+<h2>Weekly Report</h2>
+<p>@ViewBag.From.ToShortDateString() → @ViewBag.To.ToShortDateString()</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Invoice</th>
+        <th>Total</th>
+    </tr>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.SaleDate.ToShortDateString()</td>
+            <td>@s.InvoiceNumber</td>
+            <td>@s.Total</td>
+        </tr>
+    }
+</table>
+
+<h4>Total Sales: @ViewBag.Total</h4>

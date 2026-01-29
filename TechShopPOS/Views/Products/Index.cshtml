@@ -1,0 +1,37 @@
+﻿@model IEnumerable<TechShopPOS.Models.Product>
+
+<h2>Products</h2>
+<a asp-action="Create" class="btn btn-primary mb-2">Add Product</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th>Cost</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Warranty</th>
+            <th width="160">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Category.Name</td>
+                <td>@p.Brand.Name</td>
+                <td>@p.CostPrice</td>
+                <td>@p.SellingPrice</td>
+                <td>@p.QuantityInStock</td>
+                <td>@p.WarrantyMonths months</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,53 @@
+﻿@model TechShopPOS.Models.Product
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label">Brand</label>
+            <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select"></select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label asp-for="CostPrice" class="form-label"></label>
+            <input asp-for="CostPrice" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label asp-for="SellingPrice" class="form-label"></label>
+            <input asp-for="SellingPrice" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label asp-for="QuantityInStock" class="form-label"></label>
+            <input asp-for="QuantityInStock" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label asp-for="WarrantyMonths" class="form-label"></label>
+            <input asp-for="WarrantyMonths" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Barcode" class="form-label"></label>
+            <input asp-for="Barcode" class="form-control" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

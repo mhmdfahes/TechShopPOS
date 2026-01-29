@@ -1,0 +1,21 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Best Selling Products</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity Sold</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Product</td>
+                <td>@p.Quantity</td>
+            </tr>
+        }
+    </tbody>
+</table>

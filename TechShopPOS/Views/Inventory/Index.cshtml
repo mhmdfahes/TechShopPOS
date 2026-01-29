@@ -1,0 +1,27 @@
+﻿@model IEnumerable<TechShopPOS.Models.Product>
+
+<h2>Inventory</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Stock</th>
+            <th width="120">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.QuantityInStock</td>
+                <td>
+                    <a asp-action="Adjust" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Adjust</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="LowStock" class="btn btn-danger">Low Stock</a>
